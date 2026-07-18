@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --color-bg-dark: #081a14; /* Deep Forest Green */
+    --color-bg-card: rgba(17, 41, 32, 0.7); /* Deep Forest Green Card */
+    --color-primary: #f4efe3; /* Warm Cream */
+    --color-primary-light: #faf6ee; /* Ivory / Bright cream */
+    --color-gold: #c59b27; /* Antique Gold */
+    --color-text-light: #f4efe3; /* Warm Cream Text */
+    --color-text-muted: #a3b8b0; /* Muted Sage */
+    --color-black: #121212; /* Matte Black */
+    --color-brown: #4d3227; /* Walnut Brown */
+    --color-brass: #b39343; /* Brass Accent */
+    --color-ivory: #faf6ee; /* Ivory */
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-light);
+    overflow-x: hidden;
+    cursor: url('/static/images/cursor-scissor-gold.png') 2 2, auto;
+}
+
+/* Custom Scissor Hover for Clickable Elements */
+a, button, select, input, label, [role="button"], .cursor-pointer {
+    cursor: url('/static/images/cursor-scissor-cream.png') 2 2, pointer;
+}
+
+h1, h2, h3, h4, h5, h6, .font-serif {
+    font-family: 'Cinzel', serif;
+}
+
+/* Glassmorphism Styles */
+.glass-nav {
+    background: rgba(8, 26, 20, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(244, 239, 227, 0.15);
+}
+
+.glass-card {
+    background: var(--color-bg-card);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(244, 239, 227, 0.05);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+    border-color: rgba(244, 239, 227, 0.4);
+    box-shadow: 0 0 25px rgba(244, 239, 227, 0.15);
+    transform: translateY(-4px);
+}
+
+/* Premium Gold Button */
+.btn-gold {
+    background: var(--color-gold);
+    color: var(--color-bg-dark);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    border: 1px solid var(--color-gold);
+    box-shadow: 0 4px 15px rgba(197, 155, 39, 0.15);
+}
+
+.btn-gold:hover {
+    background: transparent;
+    color: var(--color-gold);
+    border-color: var(--color-gold);
+    box-shadow: 0 0 25px rgba(197, 155, 39, 0.35);
+    transform: scale(1.03);
+}
+
+/* Premium Warm Cream Button */
+.btn-cream {
+    background: var(--color-primary);
+    color: var(--color-bg-dark);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    border: 1px solid var(--color-primary);
+    box-shadow: 0 4px 15px rgba(244, 239, 227, 0.15);
+}
+
+.btn-cream:hover {
+    background: transparent;
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 25px rgba(244, 239, 227, 0.35);
+    transform: scale(1.03);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGold {
+    0%, 100% { box-shadow: 0 0 15px rgba(197, 155, 39, 0.2); }
+    50% { box-shadow: 0 0 30px rgba(197, 155, 39, 0.5); }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.8s ease forwards;
+}
+
+.animate-slide-up {
+    animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.glow-active {
+    animation: pulseGold 2s infinite;
+    border-color: var(--color-gold);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0d201a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #15332a;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #f4efe3;
+}
+
+/* Custom Vintage Border Deco */
+.vintage-border {
+    position: relative;
+    border: 1px solid rgba(244, 239, 227, 0.25);
+    padding: 1rem;
+}
+
+.vintage-border::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    right: 4px;
+    bottom: 4px;
+    border: 1px dashed rgba(244, 239, 227, 0.15);
+    pointer-events: none;
+}
+
+/* Selected State for Booking Stepper Cards */
+.booking-selected-card {
+    border-color: var(--color-gold) !important;
+    background-color: rgba(197, 155, 39, 0.1) !important;
+    box-shadow: 0 0 15px rgba(197, 155, 39, 0.25) !important;
+    outline: 2px solid var(--color-gold) !important;
+    outline-offset: -2px;
+}
